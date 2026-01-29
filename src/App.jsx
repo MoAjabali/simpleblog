@@ -20,6 +20,9 @@ function App() {
               <Route path="/" element={<BlogList />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
+              <Route path="/create" element={<BlogForm />} />
+              <Route path="/edit/:id" element={<BlogForm />} />
+              <Route path="/blog/:id" element={<BlogDetail />} />
             </Routes>
           </main>
           <footer className="footer">
