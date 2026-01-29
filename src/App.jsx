@@ -11,7 +11,23 @@ import './App.css';
 
 function App() {
   return (
-    <></>
+    <AuthProvider>
+      <Router>
+        <div className="app">
+          <Navbar />
+          <main className="main-content">
+            <Routes>
+              <Route path="/" element={<BlogList />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+            </Routes>
+          </main>
+          <footer className="footer">
+            <p>&copy; 2026 نظام المدونة البسيط</p>
+          </footer>
+        </div>
+      </Router>
+    </AuthProvider>
   );
 }
 
