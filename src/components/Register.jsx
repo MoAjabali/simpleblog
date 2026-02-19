@@ -1,6 +1,9 @@
+"use client";
+
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { useAuth } from '@context/AuthContext';
 
 const Register = () => {
   const [formData, setFormData] = useState({
@@ -11,7 +14,7 @@ const Register = () => {
   });
   const [error, setError] = useState('');
   const { register } = useAuth();
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -26,7 +29,7 @@ const Register = () => {
     const result = await register(formData);
     setLoading(false);
     if (result.success) {
-      navigate('/login');
+      router.push('/login');
     } else {
       setError(result.message);
     }
@@ -39,48 +42,48 @@ const Register = () => {
         {error && <div className="error-msg">{error}</div>}
         <div className="form-group">
           <label>اسم المستخدم</label>
-          <input 
-            type="text" 
+          <input
+            type="text"
             name="username"
-            value={formData.username} 
-            onChange={handleChange} 
-            required 
+            value={formData.username}
+            onChange={handleChange}
+            required
           />
         </div>
         <div className="form-group">
           <label>الاسم الكامل</label>
-          <input 
-            type="text" 
+          <input
+            type="text"
             name="full_name"
-            value={formData.full_name} 
-            onChange={handleChange} 
-            required 
+            value={formData.full_name}
+            onChange={handleChange}
+            required
           />
         </div>
         <div className="form-group">
           <label>البريد الإلكتروني</label>
-          <input 
-            type="email" 
+          <input
+            type="email"
             name="email"
-            value={formData.email} 
-            onChange={handleChange} 
-            required 
+            value={formData.email}
+            onChange={handleChange}
+            required
           />
         </div>
         <div className="form-group">
           <label>كلمة المرور</label>
-          <input 
-            type="password" 
+          <input
+            type="password"
             name="password"
-            value={formData.password} 
-            onChange={handleChange} 
-            required 
+            value={formData.password}
+            onChange={handleChange}
+            required
           />
         </div>
         <button type="submit" className="btn-primary" disabled={loading}>
           {loading ? 'جاري التسجيل...' : 'تسجيل'}
         </button>
-        <p>لديك حساب بالفعل؟ <Link to="/login">سجل دخولك</Link></p>
+        <p>لديك حساب بالفعل؟ <Link href="/login">سجل دخولك</Link></p>
       </form>
     </div>
   );

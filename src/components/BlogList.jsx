@@ -1,7 +1,9 @@
+"use client"
+
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import api from '../services/api';
-import { useAuth } from '../context/AuthContext';
+import Link from 'next/link';
+import api from '@services/api';
+import { useAuth } from '@context/AuthContext';
 
 const BlogList = () => {
   const [blogs, setBlogs] = useState([]);
@@ -42,7 +44,7 @@ const BlogList = () => {
         <h1>آخر المنشورات</h1>
         <p>استكشف أحدث المقالات والأفكار من مجتمعنا</p>
       </header>
-      
+
       {blogs.length > 0 ? (
         <div className="blogs-grid">
           {blogs.map(blog => (
@@ -55,10 +57,10 @@ const BlogList = () => {
               </div>
               <p className="excerpt">{blog.content.substring(0, 120)}...</p>
               <div className="card-actions">
-                <Link to={`/blog/${blog.id}`} className="btn-secondary">اقرأ المزيد</Link>
+                <Link href={`/blog/${blog.id}`} className="btn-secondary">اقرأ المزيد</Link>
                 {user && user.id === blog.user_id && (
                   <>
-                    <Link to={`/edit/${blog.id}`} className="btn-edit">تعديل</Link>
+                    <Link href={`/edit/${blog.id}`} className="btn-edit">تعديل</Link>
                     <button onClick={() => handleDelete(blog.id)} className="btn-delete">حذف</button>
                   </>
                 )}
@@ -71,7 +73,7 @@ const BlogList = () => {
           <div className="empty-icon">📝</div>
           <h2>لا توجد منشورات حالياً</h2>
           <p>كن أول من ينشر مقالاً في المدونة!</p>
-          {user && <Link to="/create" className="btn-primary" style={{ maxWidth: '200px', marginTop: '1rem' }}>إضافة منشور</Link>}
+          {user && <Link href="/create" className="btn-primary" style={{ maxWidth: '200px', marginTop: '1rem' }}>إضافة منشور</Link>}
         </div>
       )}
     </div>

@@ -1,13 +1,16 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import api from '../services/api';
+"use client";
+
+import React, { useState, useEffect, use } from 'react';
+import { useRouter, useParams } from 'next/navigation';
+import api from '@services/api';
 
 const BlogForm = () => {
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [error, setError] = useState('');
-  const { id } = useParams();
-  const navigate = useNavigate();
+  const params = useParams();
+  const id = params?.id;
+  const router = useRouter();
   const isEdit = !!id;
 
   const fetchBlog = async () => {
@@ -51,7 +54,7 @@ const BlogForm = () => {
       } else {
         await api.post('/blogs', { title, content });
       }
-      navigate('/');
+      router.push('/');
     } catch (err) {
       setError(err.response?.data?.message || 'حدث خطأ ما');
     } finally {
@@ -66,19 +69,19 @@ const BlogForm = () => {
         {error && <div className="error-msg">{error}</div>}
         <div className="form-group">
           <label>العنوان</label>
-          <input 
-            type="text" 
-            value={title} 
-            onChange={(e) => setTitle(e.target.value)} 
-            required 
+          <input
+            type="text"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            required
           />
         </div>
         <div className="form-group">
           <label>المحتوى</label>
-          <textarea 
-            value={content} 
-            onChange={(e) => setContent(e.target.value)} 
-            required 
+          <textarea
+            value={content}
+            onChange={(e) => setContent(e.target.value)}
+            required
             rows="10"
           ></textarea>
         </div>

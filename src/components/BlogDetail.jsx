@@ -1,15 +1,19 @@
+"use client";
+
 import React, { useState, useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
-import api from '../services/api';
-import { useAuth } from '../context/AuthContext';
+import { useParams, useRouter } from 'next/navigation';
+import Link from 'next/link';
+import api from '@services/api';
+import { useAuth } from '@context/AuthContext';
 
 const BlogDetail = () => {
   const [blog, setBlog] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const { id } = useParams();
+  const params = useParams();
+  const id = params?.id;
   const { user } = useAuth();
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const fetchBlog = async () => {
     try {
@@ -23,7 +27,9 @@ const BlogDetail = () => {
   };
 
   useEffect(() => {
-    fetchBlog();
+    if (id) {
+      fetchBlog();
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
@@ -31,7 +37,7 @@ const BlogDetail = () => {
     if (window.confirm('هل أنت متأكد من حذف هذا المنشور؟')) {
       try {
         await api.delete(`/blogs/${id}`);
-        navigate('/');
+        router.push('/');
       } catch {
         alert('فشل حذف المنشور');
       }
@@ -43,7 +49,7 @@ const BlogDetail = () => {
 
   return (
     <div className="blog-detail container">
-      <Link to="/" className="btn-back">
+      <Link href="/" className="btn-back">
         <span style={{ marginLeft: '8px' }}>←</span> العودة للرئيسية
       </Link>
       <article>
@@ -60,16 +66,16 @@ const BlogDetail = () => {
             </div>
           </div>
         </header>
-        
+
         <div className="content">
           {blog.content.split('\n').map((para, index) => (
             <p key={index}>{para}</p>
           ))}
         </div>
-        
+
         {user && user.id === blog.user_id && (
           <div className="actions">
-            <Link to={`/edit/${blog.id}`} className="btn-edit">تعديل المقال</Link>
+            <Link href={`/edit/${blog.id}`} className="btn-edit">تعديل المقال</Link>
             <button onClick={handleDelete} className="btn-delete">حذف المقال</button>
           </div>
         )}

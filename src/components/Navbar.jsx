@@ -1,32 +1,35 @@
+"use client";
+
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import Link from 'next/link';
+import { useAuth } from '@context/AuthContext';
+import { useRouter } from 'next/navigation';
 
 const Navbar = () => {
   const { user, logout } = useAuth();
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const handleLogout = () => {
     logout();
-    navigate('/login');
+    router.push('/login');
   };
 
   return (
     <nav className="navbar">
       <div className="container">
-        <Link to="/" className="logo">مدونتي البسيطة</Link>
+        <Link href="/" className="logo">مدونتي البسيطة</Link>
         <div className="nav-links">
-          <Link to="/">الرئيسية</Link>
+          <Link href="/">الرئيسية</Link>
           {user ? (
             <>
-              <Link to="/create">إضافة منشور</Link>
+              <Link href="/create">إضافة منشور</Link>
               <span className="user-name">مرحباً، {user.full_name}</span>
               <button onClick={handleLogout} className="btn-logout">تسجيل الخروج</button>
             </>
           ) : (
             <>
-              <Link to="/login">تسجيل الدخول</Link>
-              <Link to="/register">إنشاء حساب</Link>
+              <Link href="/login">تسجيل الدخول</Link>
+              <Link href="/register">إنشاء حساب</Link>
             </>
           )}
         </div>

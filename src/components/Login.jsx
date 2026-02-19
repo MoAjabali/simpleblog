@@ -1,13 +1,16 @@
+"use client";
+
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { useAuth } from '@context/AuthContext';
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const { login } = useAuth();
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const [loading, setLoading] = useState(false);
 
@@ -18,7 +21,7 @@ const Login = () => {
     const result = await login(email, password);
     setLoading(false);
     if (result.success) {
-      navigate('/');
+      router.push('/');
     } else {
       setError(result.message);
     }
@@ -31,26 +34,26 @@ const Login = () => {
         {error && <div className="error-msg">{error}</div>}
         <div className="form-group">
           <label>البريد الإلكتروني</label>
-          <input 
-            type="email" 
-            value={email} 
-            onChange={(e) => setEmail(e.target.value)} 
-            required 
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
           />
         </div>
         <div className="form-group">
           <label>كلمة المرور</label>
-          <input 
-            type="password" 
-            value={password} 
-            onChange={(e) => setPassword(e.target.value)} 
-            required 
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
           />
         </div>
         <button type="submit" className="btn-primary" disabled={loading}>
           {loading ? 'جاري الدخول...' : 'دخول'}
         </button>
-        <p>ليس لديك حساب؟ <Link to="/register">سجل الآن</Link></p>
+        <p>ليس لديك حساب؟ <Link href="/register">سجل الآن</Link></p>
       </form>
     </div>
   );
