@@ -1,5 +1,7 @@
+"use client"
+
 import React, { createContext, useState, useEffect, useContext } from 'react';
-import api from '../services/api';
+import api from '@services/api';
 
 const AuthContext = createContext();
 
@@ -24,9 +26,9 @@ export const AuthProvider = ({ children }) => {
       setUser(user);
       return { success: true };
     } catch (error) {
-      return { 
-        success: false, 
-        message: error.response?.data?.message || 'فشل تسجيل الدخول' 
+      return {
+        success: false,
+        message: error.response?.data?.message || 'فشل تسجيل الدخول'
       };
     }
   };
@@ -36,9 +38,9 @@ export const AuthProvider = ({ children }) => {
       await api.post('/register', userData);
       return { success: true };
     } catch (error) {
-      return { 
-        success: false, 
-        message: error.response?.data?.message || 'فشل إنشاء الحساب' 
+      return {
+        success: false,
+        message: error.response?.data?.message || 'فشل إنشاء الحساب'
       };
     }
   };
