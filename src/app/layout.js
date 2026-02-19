@@ -1,3 +1,7 @@
+import "./globals.css";
+import "./app.css";
+import Navbar from "@components/Navbar";
+import { AuthProvider } from "@context/AuthContext";
 
 export const metadata = {
   title: "Create Next App",
@@ -8,7 +12,15 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className="antialiased">
-        {children}
+        <AuthProvider>
+          <Navbar />
+          <main className="main-content">
+            {children}
+          </main>
+          <footer className="footer">
+            <p>&copy; 2026 نظام المدونة البسيط</p>
+          </footer>
+        </AuthProvider>
       </body>
     </html>
   );
