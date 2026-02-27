@@ -1,5 +1,6 @@
 import Register from "@components/Register";
+import { register } from "./actions";
 
 export default function RegisterPage() {
-    return <Register />;
+    return <Register action={register} />;
 }
