@@ -1,43 +1,24 @@
 "use client";
 
-import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { useAuth } from '@context/AuthContext';
+import { useActionState } from 'react'
 
-const Login = () => {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
-  const { login } = useAuth();
-  const router = useRouter();
 
-  const [loading, setLoading] = useState(false);
+const Login = ({ action }) => {
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError('');
-    setLoading(true);
-    const result = await login(email, password);
-    setLoading(false);
-    if (result.success) {
-      router.push('/');
-    } else {
-      setError(result.message);
-    }
-  };
+    const [state, formAction, pending] = useActionState(action, {error: null})
+
 
   return (
     <div className="auth-container">
-      <form className="auth-form" onSubmit={handleSubmit}>
+      <form className="auth-form" action={formAction} >
         <h2>تسجيل الدخول</h2>
-        {error && <div className="error-msg">{error}</div>}
+        {state?.error && <div className="error-msg">{state.error}</div>}
         <div className="form-group">
           <label>البريد الإلكتروني</label>
           <input
             type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            name='email'
             required
           />
         </div>
@@ -45,13 +26,12 @@ const Login = () => {
           <label>كلمة المرور</label>
           <input
             type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            name="password"
             required
           />
         </div>
-        <button type="submit" className="btn-primary" disabled={loading}>
-          {loading ? 'جاري الدخول...' : 'دخول'}
+        <button type="submit" className="btn-primary" disabled={pending}>
+          {pending ? 'جاري الدخول...' : 'دخول'}
         </button>
         <p>ليس لديك حساب؟ <Link href="/register">سجل الآن</Link></p>
       </form>
