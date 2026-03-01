@@ -1,15 +1,7 @@
 import Link from 'next/link';
 import { BlogDeleteBtn } from './BlogDeleteBtn';
 
-const BlogList = async ({ user }) => {  
-  const res = await fetch("http://localhost:80/api/blogs/", {
-    next: {
-      revalidate: 3600 
-    }
-  })
-  let blogs = await res.json();
-  blogs = blogs.data;
-
+const BlogList = async ({blogs, user}) => {
   return (
     <div className="blog-list container">
       <header className="list-header">
