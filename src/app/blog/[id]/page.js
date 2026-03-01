@@ -38,8 +38,14 @@ export default async function BlogDetailPage({ params }) {
     const blog = await getBlog(id);
     
     const cookieStore = await cookies();
-    const userCookie = cookieStore.get("user")?.value;
-    const user = userCookie ? JSON.parse(userCookie) : null;
+    const token = cookieStore.get("auth")?.value;
+    const userRes = await fetch("http://localhost:80/api/me/", { 
+        headers : {
+        Authorization: `Bearer ${token}`,  
+        }
+    })
+    let user = await userRes.json();
+    user = user.data;
 
     if (!blog) {
         return <div className="error-container">المنشور غير موجود</div>;
