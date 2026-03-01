@@ -20,14 +20,14 @@ export async function login(state, formData) {
     
     const data = await res.json();
     if(res.ok && data.success){    
-        cookies().set("authToken", data.token, {
+        cookies().set("auth", data.data.token, {
             httpOnly: true,
             secure: true,
             sameSite: "strict",
             path: "/",
         } )
-        cookies().set("user", JSON.stringify(data.data.user), {
-            httpOnly: false,
+        cookies().set("user_id", JSON.stringify(data.data.user.id), {
+            httpOnly: true,
             secure: true,
             sameSite: "strict",
             path: "/",

@@ -1,8 +1,19 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 
-export function middleware(req){
-  const token = req.cookies.get('authToken');
-  if(!token)
+export async function middleware(req){
+  const cookieStore = await cookies();
+  const token = cookieStore.get('auth');
+  const userId = cookieStore.get('user_id');
+  
+  const res = await fetch(`http://localhost:80/api/me`, { 
+    headers : {
+      Authorization: `Bearer ${token.value}`,  
+    }
+  });
+  const data = await res.json();
+  
+  if(!token || !data.data || data.data.id === userId)
     return NextResponse.redirect(new URL('/login', req.url))
 
   return NextResponse.next()
