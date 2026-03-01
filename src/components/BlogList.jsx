@@ -1,42 +1,14 @@
-"use client"
-
-import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import api from '@services/api';
-import { useAuth } from '@context/AuthContext';
+import { BlogDeleteBtn } from './BlogDeleteBtn';
 
-const BlogList = () => {
-  const [blogs, setBlogs] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const { user } = useAuth();
-
-  useEffect(() => {
-    fetchBlogs();
-  }, []);
-
-  const fetchBlogs = async () => {
-    try {
-      const response = await api.get('/blogs');
-      setBlogs(response.data.data);
-    } catch {
-      console.error('Error fetching blogs');
-    } finally {
-      setLoading(false);
+const BlogList = async ({ user }) => {  
+  const res = await fetch("http://localhost:80/api/blogs/", {
+    next: {
+      revalidate: 3600 
     }
-  };
-
-  const handleDelete = async (id) => {
-    if (window.confirm('هل أنت متأكد من حذف هذا المنشور؟')) {
-      try {
-        await api.delete(`/blogs/${id}`);
-        setBlogs(blogs.filter(blog => blog.id !== id));
-      } catch {
-        alert('فشل حذف المنشور');
-      }
-    }
-  };
-
-  if (loading) return <div className="loading">جاري التحميل...</div>;
+  })
+  let blogs = await res.json();
+  blogs = blogs.data;
 
   return (
     <div className="blog-list container">
@@ -61,7 +33,7 @@ const BlogList = () => {
                 {user && user.id === blog.user_id && (
                   <>
                     <Link href={`/edit/${blog.id}`} className="btn-edit">تعديل</Link>
-                    <button onClick={() => handleDelete(blog.id)} className="btn-delete">حذف</button>
+                    <BlogDeleteBtn id={blog.id} />  
                   </>
                 )}
               </div>
