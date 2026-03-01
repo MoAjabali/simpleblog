@@ -2,15 +2,20 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { useAuth } from '@context/AuthContext';
 import { useRouter } from 'next/navigation';
 
 const Navbar = () => {
-  const { user, logout } = useAuth();
   const router = useRouter();
-
+  const user = {
+    id: 1,
+		username: "moajabali",
+		email: "moajabali@gmail.com",
+		password: null,
+		full_name: "محمد الجبلي",
+		created_at: "2026-02-14 12:55:32",
+		updated_at: null
+  }
   const handleLogout = () => {
-    logout();
     router.push('/login');
   };
 
