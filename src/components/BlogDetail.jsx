@@ -1,52 +1,7 @@
-"use client";
-
-import React, { useState, useEffect } from 'react';
-import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
-import api from '@services/api';
-import { useAuth } from '@context/AuthContext';
+import { BlogDeleteBtn } from './BlogDeleteBtn';
 
-const BlogDetail = () => {
-  const [blog, setBlog] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  const params = useParams();
-  const id = params?.id;
-  const { user } = useAuth();
-  const router = useRouter();
-
-  const fetchBlog = async () => {
-    try {
-      const response = await api.get(`/blogs/${id}`);
-      setBlog(response.data.data);
-    } catch {
-      setError('المنشور غير موجود');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    if (id) {
-      fetchBlog();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id]);
-
-  const handleDelete = async () => {
-    if (window.confirm('هل أنت متأكد من حذف هذا المنشور؟')) {
-      try {
-        await api.delete(`/blogs/${id}`);
-        router.push('/');
-      } catch {
-        alert('فشل حذف المنشور');
-      }
-    }
-  };
-
-  if (loading) return <div className="loading">جاري التحميل...</div>;
-  if (error) return <div className="error-container">{error}</div>;
-
+const BlogDetail = ({ blog, user }) => {
   return (
     <div className="blog-detail container">
       <Link href="/" className="btn-back">
@@ -76,7 +31,7 @@ const BlogDetail = () => {
         {user && user.id === blog.user_id && (
           <div className="actions">
             <Link href={`/edit/${blog.id}`} className="btn-edit">تعديل المقال</Link>
-            <button onClick={handleDelete} className="btn-delete">حذف المقال</button>
+            <BlogDeleteBtn id={blog.id} />
           </div>
         )}
       </article>
