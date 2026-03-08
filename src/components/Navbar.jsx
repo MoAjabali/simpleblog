@@ -2,21 +2,15 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import useStore from '@context/store';
+import { logout as logoutAction } from '@app/login/actions';
 
 const Navbar = () => {
-  const router = useRouter();
-  const user = {
-    id: 1,
-		username: "moajabali",
-		email: "moajabali@gmail.com",
-		password: null,
-		full_name: "محمد الجبلي",
-		created_at: "2026-02-14 12:55:32",
-		updated_at: null
-  }
-  const handleLogout = () => {
-    router.push('/login');
+  const { user, clearAuth } = useStore();
+
+  const handleLogout = async () => {
+    await logoutAction();
+    clearAuth();
   };
 
   return (
