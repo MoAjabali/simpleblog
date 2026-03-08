@@ -21,13 +21,16 @@ export default async function Home() {
   const blogs = await getBlogs();
   
   const token = cookieStore.get("auth")?.value;
-  const userRes = await fetch("http://localhost:80/api/me/", { 
+  let user = null;
+  if(token){
+    const userRes = await fetch("http://localhost:80/api/me/", { 
       headers : {
       Authorization: `Bearer ${token}`,  
       }
-  })
-  let user = await userRes.json();
-  user = user.data;
+    })
+    user = await userRes.json();
+    user = user.data;
+  } 
   
   return (
     <BlogList blogs={blogs} user={user}/>
