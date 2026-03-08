@@ -6,15 +6,18 @@ export async function middleware(req){
   const token = cookieStore.get('auth');
   const userId = cookieStore.get('user_id');
   
-  const res = await fetch(`http://localhost:80/api/me`, { 
-    headers : {
-      Authorization: `Bearer ${token.value}`,  
-    }
-  });
-  const data = await res.json();
-  
-  if(!token || !data.data || data.data.id === userId)
+  if(token){
+    const res = await fetch(`http://localhost:80/api/me`, { 
+      headers : {
+        Authorization: `Bearer ${token.value}`,  
+      }
+    });
+    const data = await res.json();
+    if(!token || !data.data || data.data.id === userId)
+      return NextResponse.redirect(new URL('/login', req.url))
+  } else{
     return NextResponse.redirect(new URL('/login', req.url))
+  }
 
   return NextResponse.next()
 }
