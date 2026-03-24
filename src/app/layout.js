@@ -3,6 +3,7 @@ import "./app.css";
 import Navbar from "@components/Navbar";
 import { cookies } from "next/headers";
 import AuthInitializer from "@components/AuthInitializer";
+import Providers from "@components/Providers";
 
 export const metadata = {
   title: "مدونتي",
@@ -35,10 +36,12 @@ export default async function RootLayout({ children }) {
     <html lang="en">
       <body className="antialiased">
           <AuthInitializer user={user} token={token} />
-          <Navbar />
-          <main className="main-content">
-            {children}
-          </main>
+          <Providers>
+            <Navbar />
+            <main className="main-content">
+              {children}
+            </main>
+          </Providers>
           <footer className="footer">
             <p>&copy; 2026 نظام المدونة البسيط</p>
           </footer>
