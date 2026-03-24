@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 async function getBlogs() {
   const res = await fetch("http://localhost:80/api/blogs/", {
     next: {
-      revalidate: 3600 
+      revalidate: 60 
     }
   })
 
@@ -33,6 +33,6 @@ export default async function Home() {
   } 
   
   return (
-    <BlogList blogs={blogs} user={user}/>
+    <BlogList blogs={blogs} user={user} token={token}/>
   );
 }
