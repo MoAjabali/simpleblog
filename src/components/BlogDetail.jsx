@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { BlogDeleteBtn } from './BlogDeleteBtn';
 
-const BlogDetail = ({ blog, user }) => {
+const BlogDetail = ({ blog, user, token }) => {
   return (
     <div className="blog-detail container">
       <Link href="/" className="btn-back">
@@ -31,7 +31,7 @@ const BlogDetail = ({ blog, user }) => {
         {user && user.id === blog.user_id && (
           <div className="actions">
             <Link href={`/edit/${blog.id}`} className="btn-edit">تعديل المقال</Link>
-            <BlogDeleteBtn id={blog.id} />
+            <BlogDeleteBtn id={blog.id} token={token} />
           </div>
         )}
       </article>

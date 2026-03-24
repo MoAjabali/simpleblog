@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 async function getBlog(id) {
     const res = await fetch(`http://localhost:80/api/blogs/${id}`, {
         next: {
-            revalidate: 3600
+            revalidate: 60
         }
     });
 
@@ -54,5 +54,5 @@ export default async function BlogDetailPage({ params }) {
         return <div className="error-container">المنشور غير موجود</div>;
     }
 
-    return <BlogDetail blog={blog} user={user} />;
+    return <BlogDetail blog={blog} user={user} token={token} />;
 }

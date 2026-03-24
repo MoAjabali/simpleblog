@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { BlogDeleteBtn } from './BlogDeleteBtn';
 
-const BlogList = async ({blogs, user}) => {
+const BlogList = async ({blogs, user, token}) => {
   return (
     <div className="blog-list container">
       <header className="list-header">
@@ -25,7 +25,7 @@ const BlogList = async ({blogs, user}) => {
                 {user && user.id === blog.user_id && (
                   <>
                     <Link href={`/edit/${blog.id}`} className="btn-edit">تعديل</Link>
-                    <BlogDeleteBtn id={blog.id} />  
+                    <BlogDeleteBtn id={blog.id} token={token} />  
                   </>
                 )}
               </div>
