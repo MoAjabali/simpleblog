@@ -9,8 +9,8 @@ import { Alexandria } from 'next/font/google';
 
 const alexandria = Alexandria({
   subsets: ['arabic', 'latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  display: 'swap',
+  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
+  display: 'auto',
 });
 
 export const metadata = {
