@@ -28,13 +28,6 @@ export default async function RootLayout({ children }) {
       <body className="antialiased">
           <Toaster 
             position="bottom-right"
-            toastOptions={{
-              classNames: {
-                toast: '!bg-[var(--card-bg)] !border !border-[var(--border)] !rounded-[var(--radius)] !shadow-lg !p-4',
-                title: '!text-[var(--text-main)] !font-bold',
-                description: '!text-[var(--text-muted)] !text-sm',
-              }
-            }}
           />
           <GlobalModal />
           <AuthInitializer user={user} token={token} />
