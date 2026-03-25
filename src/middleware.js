@@ -5,8 +5,11 @@ import { API_ENDPOINTS } from "./config/api";
 export async function middleware(req) {
   const cookieStore = await cookies();
   const token = cookieStore.get('auth')?.value;
+  const { pathname } = req.nextUrl;
+  const isAuthPage = pathname === '/login' || pathname === '/register';
 
   if (!token) {
+    if (isAuthPage) return NextResponse.next();
     return NextResponse.redirect(new URL('/login', req.url));
   }
 
@@ -17,18 +20,23 @@ export async function middleware(req) {
       },
     });
 
-    const data = await res.json();
-
-    if (!res.ok || !data.success) {
-      return NextResponse.redirect(new URL('/login', req.url));
+    if (res.ok) {
+      if (isAuthPage) {
+        return NextResponse.redirect(new URL('/', req.url));
+      }
+      return NextResponse.next();
+    } else {
+      if (isAuthPage) return NextResponse.next();
+      const response = NextResponse.redirect(new URL('/login', req.url));
+      response.cookies.delete('auth');
+      return response;
     }
   } catch (error) {
-    console.error("Middleware Error:", error);
+    if (isAuthPage) return NextResponse.next();
     return NextResponse.redirect(new URL('/login', req.url));
   }
-
-  return NextResponse.next();
 }
+
 export const config = {
-  matcher: [ '/create', '/edit/:path*'] 
+  matcher: ['/create', '/edit/:path*', '/login', '/register']
 }
