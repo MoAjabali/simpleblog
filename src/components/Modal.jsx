@@ -29,7 +29,7 @@ export default function Modal({ isOpen, onClose, title, children, footer }) {
         </div>
         <div className="modal-footer">
           {footer || (
-            <button className="btn-edit" onClick={onClose}>إغلاق</button>
+            <button className="btn-edit" onClick={onClose} aria-label="إغلاق النافذة المنبثقة">إغلاق</button>
           )}
         </div>
       </div>

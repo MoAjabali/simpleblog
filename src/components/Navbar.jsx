@@ -28,7 +28,13 @@ const Navbar = () => {
             <>
               <Link href="/create">إضافة منشور</Link>
               <span className="user-name">مرحباً، {user.full_name}</span>
-              <button onClick={handleLogout} className="btn-logout">تسجيل الخروج</button>
+              <button 
+                onClick={handleLogout} 
+                className="btn-logout"
+                aria-label="تسجيل الخروج من الحساب"
+              >
+                تسجيل الخروج
+              </button>
             </>
           ) : (
             <>
