@@ -1,5 +1,4 @@
-import "./globals.css";
-import "./app.css";
+import "@app/app.css";
 import Navbar from "@components/Navbar";
 import { cookies } from "next/headers";
 import AuthInitializer from "@components/AuthInitializer";
