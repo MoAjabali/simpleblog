@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { cache } from "react";
+import { API_ENDPOINTS } from "@config/api";
 
 export const getUser = cache(async () => {
   const cookieStore = await cookies();
@@ -8,7 +9,7 @@ export const getUser = cache(async () => {
   if (!token) return null;
 
   try {
-    const res = await fetch("http://localhost:80/api/me", {
+    const res = await fetch(API_ENDPOINTS.ME, {
       headers: {
         Authorization: `Bearer ${token}`,
       },

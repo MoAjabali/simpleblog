@@ -1,8 +1,9 @@
 import BlogList from "@components/BlogList";
-import { getUser } from "@services/auth";
+import { getUser } from "@/services/auth";
+import { API_ENDPOINTS } from "@config/api";
 
 async function getBlogs() {
-  const res = await fetch("http://localhost:80/api/blogs/", {
+  const res = await fetch(API_ENDPOINTS.BLOGS, {
     next: {
       revalidate: 60 
     }

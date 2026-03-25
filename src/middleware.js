@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
+import { API_ENDPOINTS } from "./config/api";
 
 export async function middleware(req) {
   const cookieStore = await cookies();
@@ -10,7 +11,7 @@ export async function middleware(req) {
   }
 
   try {
-    const res = await fetch(`http://localhost:80/api/me`, {
+    const res = await fetch(API_ENDPOINTS.ME, {
       headers: {
         Authorization: `Bearer ${token}`,
       },

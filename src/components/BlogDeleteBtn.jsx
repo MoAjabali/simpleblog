@@ -3,6 +3,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter, usePathname } from "next/navigation";
 import { toast } from "sonner";
+import { API_ENDPOINTS } from "@config/api";
 
 export function BlogDeleteBtn({ id, token }) {
     const queryClient = useQueryClient();
@@ -11,7 +12,7 @@ export function BlogDeleteBtn({ id, token }) {
 
     const deleteMutation = useMutation({
         mutationFn: async () => {
-            const res = await fetch(`http://localhost:80/api/blogs/${id}`, {
+            const res = await fetch(`${API_ENDPOINTS.BLOGS}/${id}`, {
                 method: "DELETE",
                 headers: {
                     "Content-Type": "application/json",

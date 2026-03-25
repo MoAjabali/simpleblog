@@ -1,7 +1,9 @@
-export default async function sitemap() {
-  const baseUrl = 'http://localhost:3000';
+import { API_ENDPOINTS } from "@config/api";
 
-  const res = await fetch("http://localhost:80/api/blogs/");
+export default async function sitemap() {
+  const baseUrl = API_BASE_URL;
+
+  const res = await fetch(API_ENDPOINTS.BLOGS);
   const blogs = res.ok ? (await res.json()).data : [];
 
   const blogUrls = blogs.map((blog) => ({

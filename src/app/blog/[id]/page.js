@@ -1,9 +1,10 @@
 import BlogDetail from "@components/BlogDetail";
 import { getUser } from "@services/auth";
 import { notFound } from "next/navigation";
+import { API_ENDPOINTS } from "@config/api";
 
 async function getBlog(id) {
-    const res = await fetch(`http://localhost:80/api/blogs/${id}`, {
+    const res = await fetch(`${API_ENDPOINTS.BLOGS}/${id}`, {
         next: {
             revalidate: 60
         }
