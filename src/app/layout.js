@@ -5,6 +5,13 @@ import Providers from "@components/Providers";
 import GlobalModal from "@components/GlobalModal";
 import { Toaster } from 'sonner';
 import { getUser } from "@services/auth";
+import { Alexandria } from 'next/font/google';
+
+const alexandria = Alexandria({
+  subsets: ['arabic', 'latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  display: 'swap',
+});
 
 export const metadata = {
   title: "مدونتي",
@@ -17,7 +24,7 @@ export default async function RootLayout({ children }) {
   const token = authData?.token || null;
 
   return (
-    <html lang="ar" dir="rtl">
+    <html lang="ar" dir="rtl" className={alexandria.className}>
       <body className="antialiased">
           <Toaster 
             position="bottom-right"
