@@ -1,9 +1,17 @@
-import "./globals.css";
-import "./app.css";
+import "@app/app.css";
 import Navbar from "@components/Navbar";
-import { cookies } from "next/headers";
 import AuthInitializer from "@components/AuthInitializer";
 import Providers from "@components/Providers";
+import GlobalModal from "@components/GlobalModal";
+import { Toaster } from 'sonner';
+import { getUser } from "@services/auth";
+import { Alexandria } from 'next/font/google';
+
+const alexandria = Alexandria({
+  subsets: ['arabic'],
+  weight: ['400', '700'],
+  display: 'swap',
+});
 
 export const metadata = {
   title: "مدونتي",
@@ -11,30 +19,17 @@ export const metadata = {
 };
 
 export default async function RootLayout({ children }) {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("auth")?.value;
-  let user = null;
-
-  if (token) {
-    try {
-      const res = await fetch("http://localhost:80/api/me", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-        cache: "no-store",
-      });
-      const data = await res.json();
-      if (res.ok && data.success) {
-        user = data.data;
-      }
-    } catch (error) {
-      console.error("Failed to fetch user:", error);
-    }
-  }
+  const authData = await getUser();
+  const user = authData?.user || null;
+  const token = authData?.token || null;
 
   return (
-    <html lang="en">
+    <html lang="ar" dir="rtl" className={alexandria.className}>
       <body className="antialiased">
+          <Toaster 
+            position="bottom-right"
+          />
+          <GlobalModal />
           <AuthInitializer user={user} token={token} />
           <Providers>
             <Navbar />

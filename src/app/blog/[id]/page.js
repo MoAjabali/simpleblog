@@ -1,8 +1,10 @@
 import BlogDetail from "@components/BlogDetail";
-import { cookies } from "next/headers";
+import { getUser } from "@services/auth";
+import { notFound } from "next/navigation";
+import { API_ENDPOINTS } from "@config/api";
 
 async function getBlog(id) {
-    const res = await fetch(`http://localhost:80/api/blogs/${id}`, {
+    const res = await fetch(`${API_ENDPOINTS.BLOGS}/${id}`, {
         next: {
             revalidate: 60
         }
@@ -35,24 +37,18 @@ export async function generateMetadata({ params }) {
 
 export default async function BlogDetailPage({ params }) {
     const { id } = await params;
-    const blog = await getBlog(id);
     
-    const cookieStore = await cookies();
-    const token = cookieStore.get("auth")?.value;
-    let user = null;
-    if(token){
-        const userRes = await fetch("http://localhost:80/api/me/", { 
-            headers : {
-            Authorization: `Bearer ${token}`,  
-            }
-        })
-        user = await userRes.json();
-        user = user.data;
-    }
-
+    const [blog, authData] = await Promise.all([
+        getBlog(id),
+        getUser()
+    ]);
+    
     if (!blog) {
-        return <div className="error-container">المنشور غير موجود</div>;
+        notFound();
     }
+    
+    const user = authData?.user || null;
+    const token = authData?.token || null;
 
     return <BlogDetail blog={blog} user={user} token={token} />;
 }

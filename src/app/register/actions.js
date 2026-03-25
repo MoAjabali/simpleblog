@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { API_ENDPOINTS } from "@config/api";
 
 export async function register(state, formData) {
     const username = formData.get("username");
@@ -8,7 +9,7 @@ export async function register(state, formData) {
     const email = formData.get("email");
     const password = formData.get("password");
 
-    const res = await fetch("http://localhost:80/api/register", {
+    const res = await fetch(API_ENDPOINTS.REGISTER, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",

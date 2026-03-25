@@ -2,12 +2,13 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { API_ENDPOINTS } from "@config/api";
 
 export async function login(state, formData) {
     const email = formData.get("email");
     const password = formData.get("password")
 
-    const res = await fetch("http://localhost:80/api/login",{
+    const res = await fetch(API_ENDPOINTS.LOGIN,{
         method: "POST",
         headers: {
             "Content-Type": "application/json",

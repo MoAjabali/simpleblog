@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BlogDeleteBtn } from './BlogDeleteBtn';
+import { BlogDeleteBtn } from '@components/BlogDeleteBtn';
 
 const BlogList = async ({blogs, user, token}) => {
   return (
@@ -13,7 +13,7 @@ const BlogList = async ({blogs, user, token}) => {
         <div className="blogs-grid">
           {blogs.map(blog => (
             <div key={blog.id} className="blog-card">
-              <h3>{blog.title}</h3>
+              <h2>{blog.title}</h2>
               <div className="author">
                 <span className="author-icon">👤</span>
                 <span>{blog.author}</span>

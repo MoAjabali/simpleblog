@@ -1,10 +1,17 @@
 "use client";
 
 import Link from 'next/link';
-import { useActionState } from 'react';
+import { useActionState, useEffect } from 'react';
+import { toast } from 'sonner';
 
 const Register = ({ action }) => {
   const [state, formAction, pending] = useActionState(action, { error: null });
+  
+  useEffect(() => {
+    if(state?.error){
+      toast.error(state?.error);
+    }
+  }, [state])
 
   return (
     <div className="auth-container">
