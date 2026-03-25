@@ -1,5 +1,6 @@
 import BlogDetail from "@components/BlogDetail";
 import { cookies } from "next/headers";
+import { notFound } from "next/navigation";
 
 async function getBlog(id) {
     const res = await fetch(`http://localhost:80/api/blogs/${id}`, {
@@ -51,7 +52,7 @@ export default async function BlogDetailPage({ params }) {
     }
 
     if (!blog) {
-        return <div className="error-container">المنشور غير موجود</div>;
+        notFound();
     }
 
     return <BlogDetail blog={blog} user={user} token={token} />;

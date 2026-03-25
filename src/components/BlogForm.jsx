@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { useRouter, useParams } from 'next/navigation';
+import { useRouter, useParams, notFound } from 'next/navigation';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
@@ -88,6 +88,9 @@ const BlogForm = ({ token }) => {
 
   if (isEdit && isFetching && !blogData) {
     return <div className="loading container">جاري التحميل...</div>;
+  }
+  if(isEdit && !blogData && fetchError){
+    notFound();
   }
 
   return (
