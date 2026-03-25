@@ -4,13 +4,18 @@ import React from 'react';
 import Link from 'next/link';
 import useStore from '@context/store';
 import { logout as logoutAction } from '@app/login/actions';
+import { toast } from 'sonner';
+import { useRouter } from 'next/navigation';
 
 const Navbar = () => {
   const { user, clearAuth } = useStore();
+  const router = useRouter();
 
   const handleLogout = async () => {
     await logoutAction();
     clearAuth();
+    toast.success("تم تسجيل الخروج بنجاح");
+    router.refresh();
   };
 
   return (

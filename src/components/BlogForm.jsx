@@ -62,8 +62,9 @@ const BlogForm = ({ token }) => {
       router.refresh();
     },
     onError: (err) => {
-      toast.error(err.message || 'حدث خطأ ما');
-      setErrorLocal(err.message || 'حدث خطأ ما');
+      err.message
+      toast.error(err.message=="Unauthorized"? "يرجى تسجيل الدخول أولاً" : err.message || 'حدث خطأ ما');
+      setErrorLocal(err.message=="Unauthorized"? "يرجى تسجيل الدخول أولاً" :  err.message || 'حدث خطأ ما');
     }
   });
 
@@ -73,11 +74,13 @@ const BlogForm = ({ token }) => {
 
     if (title.trim().length < 5) {
       setErrorLocal('العنوان يجب أن يكون 5 أحرف على الأقل');
+      toast.error('العنوان يجب أن يكون 5 أحرف على الأقل');
       return;
     }
 
     if (content.trim().length < 20) {
       setErrorLocal('المحتوى يجب أن يكون 20 حرفاً على الأقل');
+      toast.error('المحتوى يجب أن يكون 20 حرفاً على الأقل');
       return;
     }
 
