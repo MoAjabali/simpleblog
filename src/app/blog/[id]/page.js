@@ -1,5 +1,5 @@
 import BlogDetail from "@components/BlogDetail";
-import { cookies } from "next/headers";
+import { getUser } from "@services/auth";
 import { notFound } from "next/navigation";
 
 async function getBlog(id) {
@@ -36,24 +36,18 @@ export async function generateMetadata({ params }) {
 
 export default async function BlogDetailPage({ params }) {
     const { id } = await params;
-    const blog = await getBlog(id);
     
-    const cookieStore = await cookies();
-    const token = cookieStore.get("auth")?.value;
-    let user = null;
-    if(token){
-        const userRes = await fetch("http://localhost:80/api/me/", { 
-            headers : {
-            Authorization: `Bearer ${token}`,  
-            }
-        })
-        user = await userRes.json();
-        user = user.data;
-    }
-
+    const [blog, authData] = await Promise.all([
+        getBlog(id),
+        getUser()
+    ]);
+    
     if (!blog) {
         notFound();
     }
+    
+    const user = authData?.user || null;
+    const token = authData?.token || null;
 
     return <BlogDetail blog={blog} user={user} token={token} />;
 }

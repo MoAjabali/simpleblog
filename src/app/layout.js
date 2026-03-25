@@ -1,9 +1,9 @@
 import "@app/app.css";
 import Navbar from "@components/Navbar";
-import { cookies } from "next/headers";
 import AuthInitializer from "@components/AuthInitializer";
 import Providers from "@components/Providers";
 import { Toaster } from 'sonner';
+import { getUser } from "@services/auth";
 
 export const metadata = {
   title: "مدونتي",
@@ -11,26 +11,9 @@ export const metadata = {
 };
 
 export default async function RootLayout({ children }) {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("auth")?.value;
-  let user = null;
-
-  if (token) {
-    try {
-      const res = await fetch("http://localhost:80/api/me", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-        cache: "no-store",
-      });
-      const data = await res.json();
-      if (res.ok && data.success) {
-        user = data.data;
-      }
-    } catch (error) {
-      console.error("Failed to fetch user:", error);
-    }
-  }
+  const authData = await getUser();
+  const user = authData?.user || null;
+  const token = authData?.token || null;
 
   return (
     <html lang="ar" dir="rtl">
