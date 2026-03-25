@@ -4,7 +4,8 @@ import useStore from '@context/store';
 import Modal from './Modal';
 
 export default function GlobalModal() {
-  const { modal, closeModal } = useStore();
+  const modal = useStore((state) => state.modal);
+  const closeModal = useStore((state) => state.closeModal);
 
   return (
     <Modal

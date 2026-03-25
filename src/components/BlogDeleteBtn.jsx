@@ -7,7 +7,8 @@ import { API_ENDPOINTS } from "@config/api";
 import useStore from "@context/store";
 
 export function BlogDeleteBtn({ id, token }) {
-    const { openModal, closeModal } = useStore();
+    const openModal = useStore((state) => state.openModal);
+    const closeModal = useStore((state) => state.closeModal);
     const queryClient = useQueryClient();
     const router = useRouter();
     const pathname = usePathname();
@@ -69,6 +70,7 @@ export function BlogDeleteBtn({ id, token }) {
             onClick={confirmDelete} 
             className="btn-delete"
             disabled={deleteMutation.isPending}
+            aria-label="حذف هذا المنشور"
         >
             {deleteMutation.isPending ? 'جاري الحذف...' : 'حذف'}
         </button>
