@@ -1,4 +1,4 @@
-import { API_ENDPOINTS } from "@config/api";
+import { API_ENDPOINTS, API_BASE_URL } from "@config/api";
 
 export default async function sitemap() {
   const baseUrl = API_BASE_URL;

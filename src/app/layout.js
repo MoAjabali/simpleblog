@@ -8,9 +8,9 @@ import { getUser } from "@services/auth";
 import { Alexandria } from 'next/font/google';
 
 const alexandria = Alexandria({
-  subsets: ['arabic', 'latin'],
-  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
-  display: 'auto',
+  subsets: ['arabic'],
+  weight: ['400', '700'],
+  display: 'swap',
 });
 
 export const metadata = {
