@@ -2,6 +2,7 @@ import "@app/app.css";
 import Navbar from "@components/Navbar";
 import AuthInitializer from "@components/AuthInitializer";
 import Providers from "@components/Providers";
+import GlobalModal from "@components/GlobalModal";
 import { Toaster } from 'sonner';
 import { getUser } from "@services/auth";
 
@@ -28,6 +29,7 @@ export default async function RootLayout({ children }) {
               }
             }}
           />
+          <GlobalModal />
           <AuthInitializer user={user} token={token} />
           <Providers>
             <Navbar />

@@ -4,8 +4,10 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter, usePathname } from "next/navigation";
 import { toast } from "sonner";
 import { API_ENDPOINTS } from "@config/api";
+import useStore from "@context/store";
 
 export function BlogDeleteBtn({ id, token }) {
+    const { openModal, closeModal } = useStore();
     const queryClient = useQueryClient();
     const router = useRouter();
     const pathname = usePathname();
@@ -31,21 +33,40 @@ export function BlogDeleteBtn({ id, token }) {
             } else {
                 router.refresh();
             }
+            closeModal();
         },
         onError: () => {
             toast.error('فشل حذف المنشور');
+            closeModal();
         }
     });
 
     const handleDelete = () => {
-        if (window.confirm('هل أنت متأكد من حذف هذا المنشور؟')) {
-            deleteMutation.mutate();
-        }
+        deleteMutation.mutate();
+    };
+
+    const confirmDelete = () => {
+        openModal({
+            title: "تأكيد الحذف",
+            content: <p>هل أنت متأكد من رغبتك في حذف هذا المنشور؟ لا يمكن التراجع عن هذا الإجراء.</p>,
+            footer: (
+                <>
+                    <button className="btn-edit" onClick={closeModal}>إلغاء</button>
+                    <button 
+                        className="btn-delete" 
+                        onClick={handleDelete} 
+                        disabled={deleteMutation.isPending}
+                    >
+                        {deleteMutation.isPending ? 'جاري الحذف...' : 'تأكيد الحذف'}
+                    </button>
+                </>
+            )
+        });
     };
 
     return (
         <button 
-            onClick={handleDelete} 
+            onClick={confirmDelete} 
             className="btn-delete"
             disabled={deleteMutation.isPending}
         >
