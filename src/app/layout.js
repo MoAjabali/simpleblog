@@ -4,6 +4,7 @@ import Navbar from "@components/Navbar";
 import { cookies } from "next/headers";
 import AuthInitializer from "@components/AuthInitializer";
 import Providers from "@components/Providers";
+import { Toaster } from 'sonner';
 
 export const metadata = {
   title: "مدونتي",
@@ -33,8 +34,18 @@ export default async function RootLayout({ children }) {
   }
 
   return (
-    <html lang="en">
+    <html lang="ar" dir="rtl">
       <body className="antialiased">
+          <Toaster 
+            position="bottom-right"
+            toastOptions={{
+              classNames: {
+                toast: '!bg-[var(--card-bg)] !border !border-[var(--border)] !rounded-[var(--radius)] !shadow-lg !p-4',
+                title: '!text-[var(--text-main)] !font-bold',
+                description: '!text-[var(--text-muted)] !text-sm',
+              }
+            }}
+          />
           <AuthInitializer user={user} token={token} />
           <Providers>
             <Navbar />

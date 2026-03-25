@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
 
 const BlogForm = ({ token }) => {
   const [title, setTitle] = useState('');
@@ -53,12 +54,14 @@ const BlogForm = ({ token }) => {
       return resData.data;
     },
     onSuccess: () => {
+      toast.success(isEdit ? "تم تحديث المنشور بنجاح" : "تم نشر المنشور بنجاح");
       queryClient.invalidateQueries({ queryKey: ['blog', id] });
       queryClient.invalidateQueries({ queryKey: ['blogs'] });
       router.push('/');
       router.refresh();
     },
     onError: (err) => {
+      toast.error(err.message || 'حدث خطأ ما');
       setErrorLocal(err.message || 'حدث خطأ ما');
     }
   });
