@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BlogDeleteBtn } from './BlogDeleteBtn';
+import { BlogDeleteBtn } from '@components/BlogDeleteBtn';
 
 const BlogList = async ({blogs, user, token}) => {
   return (
