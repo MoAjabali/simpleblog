@@ -112,7 +112,7 @@ class User
      */
     public function findById($id)
     {
-        $sql = "SELECT * FROM users WHERE id = :id LIMIT 1";
+        $sql = "SELECT id, full_name, username, email, created_at, updated_at FROM users WHERE id = :id LIMIT 1";
         $stmt = $this->db->prepare($sql);
         $stmt->execute(['id' => $id]);
         
