@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@/*": [ "./src/*" ],
+      "@app/*": [ "./src/app/*" ],
+      "@components/*": [ "./src/components/*" ],
+      "@context/*": [ "./src/context/*" ],
+      "@services/*": [ "./src/services/*" ],
+      "@config/*": [ "./src/config/*" ],
+    }
+  }
+}

@@ -1,0 +1,46 @@
+import "@app/app.css";
+import Navbar from "@components/Navbar";
+import AuthInitializer from "@components/AuthInitializer";
+import Providers from "@components/Providers";
+import GlobalModal from "@components/GlobalModal";
+import { Toaster } from 'sonner';
+import { getUser } from "@services/auth";
+import { Alexandria } from 'next/font/google';
+
+const alexandria = Alexandria({
+  subsets: ['arabic'],
+  weight: ['400', '700'],
+  display: 'swap',
+});
+
+export const metadata = {
+  title: "مدونتي",
+  description: "Simple Blog App, using Next.js 15 and API. مدونتي, نظام المدونة البسيط, مبني بـ Next.js و API.",
+};
+
+export default async function RootLayout({ children }) {
+  const authData = await getUser();
+  const user = authData?.user || null;
+  const token = authData?.token || null;
+
+  return (
+    <html lang="ar" dir="rtl" className={alexandria.className}>
+      <body className="antialiased">
+          <Toaster 
+            position="bottom-right"
+          />
+          <GlobalModal />
+          <AuthInitializer user={user} token={token} />
+          <Providers>
+            <Navbar />
+            <main className="main-content">
+              {children}
+            </main>
+          </Providers>
+          <footer className="footer">
+            <p>&copy; 2026 نظام المدونة البسيط</p>
+          </footer>
+      </body>
+    </html>
+  );
+}
