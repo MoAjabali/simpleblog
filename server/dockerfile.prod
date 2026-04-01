@@ -1,0 +1,39 @@
+# Production Dockerfile for PHP Backend
+
+FROM php:8.3-apache AS runner
+
+# Install system dependencies for extensions (gd, etc.)
+# Note: Even if you rely purely on PHP, the `gd` extension requires these underlying OS libraries to compile successfully.
+RUN apt-get update && apt-get install -y \
+  libpng-dev \
+  libjpeg-dev \
+  libfreetype6-dev \
+  && docker-php-ext-configure gd --with-freetype --with-jpeg \
+  && docker-php-ext-install pdo pdo_mysql gd bcmath opcache \
+  && rm -rf /var/lib/apt/lists/*
+
+# Enable Apache modules
+RUN a2enmod rewrite
+
+# Production PHP settings
+COPY php.ini /usr/local/etc/php/conf.d/custom.ini
+
+# Set DocumentRoot to /var/www/html/ as requested
+WORKDIR /var/www/html
+COPY . .
+
+# Copy and setup entrypoint
+COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
+
+# Create logs directory and set secure permissions
+# Using www-data limits access appropriately and prevents 403/500 errors
+RUN mkdir -p /var/www/html/logs \
+  && chown -R www-data:www-data /var/www/html \
+  && chmod -R 755 /var/www/html
+
+ENTRYPOINT ["entrypoint.sh"]
+
+# Health check to ensure service is responding
+HEALTHCHECK --interval=30s --timeout=3s \
+  CMD curl -f http://localhost/ || exit 1
