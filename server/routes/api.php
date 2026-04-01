@@ -9,6 +9,8 @@ $router = new Router();
 $router->post('api/login', 'AuthApiController@login');
 $router->post('api/register', 'AuthApiController@register');
 $router->post('api/logout', 'AuthApiController@logout');
+// Me
+$router->get('api/me', 'UserApiController@show');
 
 // Blogs CRUD
 $router->get('api/blogs', 'BlogApiController@index');
