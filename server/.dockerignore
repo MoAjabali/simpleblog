@@ -1,0 +1,10 @@
+.git
+.gitattributes
+logs/
+*.log
+.vscode/
+vendor/
+composer.lock
+.env*
+! .env.example
+dockerfile*
