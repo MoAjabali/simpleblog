@@ -1,0 +1,73 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: simpleblog_db_dev
+    restart: always
+    env_file:
+      - .env.development
+    volumes:
+      - db-data-dev:/var/lib/mysql
+    networks:
+      - blog-network-dev
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  backend:
+    build:
+      context: ./server
+      dockerfile: dockerfile.dev
+    container_name: simpleblog_backend_dev
+    volumes:
+      - ./server:/var/www/html
+      - logs-dev:/var/www/html/logs
+      - uploads-dev:/var/www/html/public/uploads
+    env_file:
+      - .env.development
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - blog-network-dev
+
+  frontend:
+    build:
+      context: ./client
+      dockerfile: dockerfile.dev
+    container_name: simpleblog_frontend_dev
+    volumes:
+      - ./client:/app
+      - /app/node_modules
+      - /app/.next
+    env_file:
+      - .env.development
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
+    depends_on:
+      - backend
+    networks:
+      - blog-network-dev
+
+  nginx:
+    image: nginx:alpine
+    container_name: simpleblog_nginx_proxy
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.dev.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+      - frontend
+    networks:
+      - blog-network-dev
+
+networks:
+  blog-network-dev:
+    driver: bridge
+
+volumes:
+  db-data-dev:
+  logs-dev:
+  uploads-dev:
