@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+build
+.git
+.gitattributes
+.vscode
+*.log
+.env*
+! .env.example
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.sh
+dockerfile*
+docker-compose*
